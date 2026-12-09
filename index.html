@@ -76,7 +76,7 @@ const labels=["Inicio","Nosotros","Servicios","Experiencias","HUELLA","Contacto"
 if(!sections.length)return;
 const progress=document.createElement("div");progress.id="pv-reading-progress";progress.setAttribute("aria-hidden","true");progress.append(document.createElement("i"));document.body.append(progress);
 const rail=document.createElement("nav");rail.id="pv-section-nav";rail.setAttribute("aria-label","Navegación rápida por secciones");
-const jump=(i)=>{if(i<0||i>=sections.length)return;const target=sections[i];if(location.hash!=="#"+target.id)history.pushState(null,"","#"+target.id);target.scrollIntoView({behavior:motion.matches?"instant":"smooth",block:"start"});};
+const jump=(i)=>{if(i<0||i>=sections.length)return;const target=sections[i];if(location.hash!=="#"+target.id)history.pushState(null,"","#"+target.id);flash(target.id);target.scrollIntoView({behavior:motion.matches?"auto":"smooth",block:"start"});};
 let active=0,queued=false;
 const arrows=[-1,1].map((d)=>{const b=document.createElement("button");b.type="button";b.className="pv-arrow";b.textContent=d===-1?"↑":"↓";b.setAttribute("aria-label",d===-1?"Sección anterior":"Sección siguiente");b.addEventListener("click",()=>jump(active+d));return b;});
 rail.append(arrows[0]);
@@ -93,6 +93,6 @@ document.addEventListener("focusin",e=>{const el=e.target.closest(".pv-wait");if
 let flashTimer;
 function flash(id){if(motion.matches)return;const target=document.getElementById(id);const section=target&&target.closest("section");if(!section)return;clearTimeout(flashTimer);document.querySelectorAll(".pv-section-enter").forEach(s=>s.classList.remove("pv-section-enter"));section.querySelectorAll(".pv-wait").forEach(el=>el.classList.remove("pv-wait"));section.classList.add("pv-section-enter");flashTimer=setTimeout(()=>section.classList.remove("pv-section-enter"),650);}
 document.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(a&&a.hash.length>1&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)flash(a.hash.slice(1));});
-rail.addEventListener("click",()=>flash(sections[active].id));
+
 })();
 </script></body></html>
